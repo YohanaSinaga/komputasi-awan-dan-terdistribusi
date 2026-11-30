@@ -2,7 +2,7 @@
 
 ## Diskusi deployment model (YOHANA SINAGA)
 
-- Opsi yang dipertimbangkan dan kenapa akhirnya memilih salah satu: ...
+- Opsi yang dipertimbangkan dan kenapa akhirnya memilih salah satu: ...,
 - Opsi yang dipertimbangkan:
 
   - **Public Cloud:** Memiliki skalabilitas tinggi dan sumber daya dapat disediakan dengan cepat. Namun, infrastrukturnya dikelola oleh penyedia eksternal sehingga kurang sesuai dengan kebutuhan sistem yang mengharuskan data berada pada infrastruktur yang sepenuhnya dikendalikan negara.
