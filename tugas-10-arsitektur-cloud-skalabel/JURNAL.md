@@ -56,6 +56,7 @@ Penambahan satu instance menyebabkan distribusi request terbagi rata ke empat in
 ## Hasil Vertical Scaling (1 instance besar)
 
 - Latensi/kegagalan dibanding horizontal: ...
+
 Pada simulasi vertical scaling, aplikasi dijalankan menggunakan satu instance dengan alokasi resource lebih besar, yaitu 2 CPU dan memori 1 GB, melalui konfigurasi Docker Compose.
 
 Berdasarkan bukti pengujian, request berhasil dilayani oleh instance app1. Pada skenario ini tidak terjadi distribusi request antar-instance karena hanya satu instance aplikasi yang digunakan.
