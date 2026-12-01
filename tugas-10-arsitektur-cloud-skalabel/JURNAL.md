@@ -35,6 +35,7 @@ Hasil menunjukkan bahwa Nginx berhasil mendistribusikan 300 request secara merat
 ## Hasil Setelah Scale-up (4 instance) (Kholifa)
 
 - Distribusi request per instance: ...
+
 Simulasi horizontal scaling dilakukan dengan menambahkan app4 sehingga terdapat empat instance aplikasi di belakang Nginx. Pengujian kembali dilakukan dengan 300 request dan concurrency 30.
 
 hasil pengujian:
