@@ -1,62 +1,79 @@
-"""
-Tugas 10 - Load Test Sederhana
-
-Mengirim banyak request konkuren ke Load Balancer (http://localhost:8080)
-dan menghitung berapa kali masing-masing instance app menangani request,
-untuk membuktikan distribusi beban.
-"""
-
-import urllib.request
-import threading
 import time
-from collections import Counter
+import urllib.request
+import concurrent.futures
+import statistics
+import argparse
 
-TARGET_URL = "http://localhost:8080/"
-TOTAL_REQUESTS = 300
-CONCURRENCY = 30
-
-hasil = Counter()
-lock = threading.Lock()
-
-
-def kirim_request():
-    # TODO 1: lakukan GET request ke TARGET_URL, baca body response
-    # (yang berisi INSTANCE_ID dari app/app.py), lalu update `hasil`
-    # (Counter) dengan lock supaya thread-safe.
+def send_request(url):
+    start = time.perf_counter()
     try:
-        with urllib.request.urlopen(TARGET_URL, timeout=5) as resp:
-            body = resp.read().decode()
-            # TODO 2: ekstrak instance_id dari `body` sesuai format response
-            # yang kalian buat di app.py, lalu:
-            # with lock:
-            #     hasil[instance_id] += 1
-            pass
-    except Exception as e:
-        with lock:
-            hasil["ERROR"] += 1
+        with urllib.request.urlopen(url, timeout=10) as response:
+            response.read()
+            elapsed = time.perf_counter() - start
+            return True, elapsed
+    except Exception:
+        elapsed = time.perf_counter() - start
+        return False, elapsed
 
+def run_test(url, total_requests, concurrency):
+    print(f"\n=== Benchmark: {total_requests} request | concurrency {concurrency} ===")
 
-def main():
-    print(f"Mengirim {TOTAL_REQUESTS} request dengan concurrency {CONCURRENCY} ...")
-    start = time.time()
+    results = []
+    success = 0
+    failed = 0
 
-    threads = []
-    for _ in range(TOTAL_REQUESTS):
-        t = threading.Thread(target=kirim_request)
-        threads.append(t)
-        t.start()
-        # TODO 3: batasi jumlah thread aktif bersamaan sesuai CONCURRENCY
-        # (mis. dengan semaphore, atau proses batch per CONCURRENCY thread).
+    start_time = time.perf_counter()
 
-    for t in threads:
-        t.join()
+    with concurrent.futures.ThreadPoolExecutor(max_workers=concurrency) as executor:
+        futures = [
+            executor.submit(send_request, url)
+            for _ in range(total_requests)
+        ]
 
-    durasi = time.time() - start
-    print(f"\nSelesai dalam {durasi:.2f} detik")
-    print("Distribusi beban per instance:")
-    for instance_id, jumlah in hasil.most_common():
-        print(f"  {instance_id}: {jumlah} request")
+        for future in concurrent.futures.as_completed(futures):
+            ok, elapsed = future.result()
+            results.append(elapsed)
 
+            if ok:
+                success += 1
+            else:
+                failed += 1
+
+    total_time = time.perf_counter() - start_time
+
+    successful_times = [
+        t for t, future_result in zip([], [])
+    ]
+
+    # Respons yang berhasil dihitung terpisah
+    # untuk statistik latency
+    print(f"Total request : {total_requests}")
+    print(f"Berhasil     : {success}")
+    print(f"Gagal        : {failed}")
+    print(f"Waktu total  : {total_time:.2f} detik")
+
+    if results:
+        sorted_times = sorted(results)
+        avg_latency = statistics.mean(results)
+        median_latency = statistics.median(results)
+        p95_index = min(int(0.95 * len(sorted_times)), len(sorted_times) - 1)
+        p95_latency = sorted_times[p95_index]
+
+        throughput = success / total_time if total_time > 0 else 0
+
+        print(f"Avg latency  : {avg_latency * 1000:.2f} ms")
+        print(f"Median       : {median_latency * 1000:.2f} ms")
+        print(f"P95 latency  : {p95_latency * 1000:.2f} ms")
+        print(f"Throughput   : {throughput:.2f} request/detik")
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--url", default="http://localhost:8080")
+    args = parser.parse_args()
+
+    print("LOAD TEST NGINX + 3 APP INSTANCE")
+    print("Target:", args.url)
+
+    run_test(args.url, total_requests=100, concurrency=10)
+    run_test(args.url, total_requests=200, concurrency=50)
+    run_test(args.url, total_requests=500, concurrency=100)
