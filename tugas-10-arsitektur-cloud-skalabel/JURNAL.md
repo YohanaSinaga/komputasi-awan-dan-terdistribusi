@@ -35,10 +35,32 @@ Hasil menunjukkan bahwa Nginx berhasil mendistribusikan 300 request secara merat
 ## Hasil Setelah Scale-up (4 instance) (Kholifa)
 
 - Distribusi request per instance: ...
+Simulasi horizontal scaling dilakukan dengan menambahkan app4 sehingga terdapat empat instance aplikasi di belakang Nginx. Pengujian kembali dilakukan dengan 300 request dan concurrency 30.
+
+hasil pengujian:
+* total request: 300
+* Request berhasil: 300
+* Request gagal: 0
+* app1: 75 request
+* app2: 75 request
+* app3: 75 request
+* app4: 75 request
+* waktu total: 1.31 detik
+* average latency: 75.58 ms
+* median latency: 57.47 ms
+* P95 latency: 102.53 ms
+Throughput: 229.86 request/detik
+
+Penambahan satu instance menyebabkan distribusi request terbagi rata ke empat instance. Average latency mengalami penurunan dan throughput mengalami peningkatan dibandingkan konfigurasi tiga instance. Namun, P95 latency sedikit meningkat, sehingga penambahan instance tidak selalu membuat seluruh ukuran latency menurun.
 
 ## Hasil Vertical Scaling (1 instance besar)
 
 - Latensi/kegagalan dibanding horizontal: ...
+Pada simulasi vertical scaling, aplikasi dijalankan menggunakan satu instance dengan alokasi resource lebih besar, yaitu 2 CPU dan memori 1 GB, melalui konfigurasi Docker Compose.
+
+Berdasarkan bukti pengujian, request berhasil dilayani oleh instance app1. Pada skenario ini tidak terjadi distribusi request antar-instance karena hanya satu instance aplikasi yang digunakan.
+
+Pengujian vertical scaling ini menunjukkan perbedaan pendekatan dengan horizontal scaling. Vertical scaling meningkatkan resource pada satu instance, sedangkan horizontal scaling menambah jumlah instance aplikasi. Perbandingan performa numerik secara langsung dengan hasil benchmark horizontal belum dapat disimpulkan karena bukti benchmark kuantitatif vertical scaling belum tersedia.
 
 ## Log Penggunaan AI (Level 2)
 
