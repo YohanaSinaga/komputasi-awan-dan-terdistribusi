@@ -64,7 +64,22 @@ Pada simulasi vertical scaling, satu instance aplikasi diberikan resource lebih 
 
 Berdasarkan karakteristik arsitektur, horizontal scaling lebih sesuai untuk menghadapi lonjakan pengguna seperti skenario TicketGo karena kapasitas dapat ditambah melalui beberapa instance. Namun, simulasi ini belum membuktikan secara kuantitatif bahwa horizontal scaling lebih unggul daripada vertical scaling karena benchmark vertical scaling dengan parameter yang sama belum tersedia.
 
-## 3. Jelaskan **keterbatasan simulasi ini** dibanding *auto-scaling* cloud sungguhan (mis. AWS Auto Scaling Group): di sini kalian menambah instance **manual**, sedangkan cloud asli menambah/mengurangi instance **otomatis berdasarkan metrik** (CPU, jumlah request) tanpa campur tangan manusia. Jelaskan komponen apa yang dibutuhkan agar proses manual kalian bisa jadi otomatis (mis. metric collector + auto-scaler + health check).
+## 3. Jelaskan **keterbatasan simulasi ini** dibanding *auto-scaling* cloud sungguhan (mis. AWS Auto Scaling Group): di sini kalian menambah instance **manual**, sedangkan cloud asli menambah/mengurangi instance **otomatis berdasarkan metrik** (CPU, jumlah request) tanpa campur tangan manusia. Jelaskan komponen apa yang dibutuhkan agar proses manual kalian bisa jadi otomatis (mis. metric collector + auto-scaler + health check). (YOHANNA PURNOMO)
+
+JAWAB :
+
+Simulasi ini masih menggunakan Docker Compose pada satu laptop dan penambahan instance dilakukan secara manual. Hal tersebut berbeda dengan sistem cloud sesungguhnya yang dapat menambah atau mengurangi instance secara otomatis berdasarkan kondisi sistem.
+
+Pada layanan cloud seperti AWS Auto Scaling Group, proses scaling dapat dilakukan berdasarkan metrik tertentu, misalnya CPU utilization, jumlah request, atau metrik performa lainnya.
+
+Agar simulasi dapat dikembangkan menjadi sistem auto-scaling, dibutuhkan beberapa komponen:
+
+- Metric collector: mengumpulkan metrik seperti CPU utilization, penggunaan memori, dan jumlah request.
+- Auto-scaler: menentukan kapan jumlah instance perlu ditambah atau dikurangi berdasarkan threshold atau kebijakan scaling.
+- Health check: memeriksa kondisi instance agar request hanya diarahkan ke instance yang sehat.
+- Load balancer: mendistribusikan request ke instance aplikasi yang aktif dan tersedia.
+- Container orchestration atau cloud infrastructure: mengelola proses penambahan, pengurangan, dan pengelolaan instance secara otomatis.
+  Dengan komponen tersebut, arsitektur dapat dikembangkan dari scaling manual menjadi sistem yang mampu menyesuaikan kapasitas secara otomatis ketika terjadi perubahan beban.
 
 ## Struktur Submission
 
