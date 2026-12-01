@@ -31,9 +31,40 @@ Simulasikan (di laptop, memakai Docker Compose) sebuah arsitektur dengan **Load 
 
 ## Analisis yang Wajib Ditulis di `README.md`
 
-1. Bukti distribusi beban (angka request per instance) dari load test horizontal.
-2. Perbandingan hasil **Horizontal Scaling (3-4 instance kecil)** vs **Vertical Scaling (1 instance besar)** — mana yang lebih tangguh untuk skenario *thundering herd* seperti TicketGo, dan kenapa.
-3. Jelaskan **keterbatasan simulasi ini** dibanding *auto-scaling* cloud sungguhan (mis. AWS Auto Scaling Group): di sini kalian menambah instance **manual**, sedangkan cloud asli menambah/mengurangi instance **otomatis berdasarkan metrik** (CPU, jumlah request) tanpa campur tangan manusia. Jelaskan komponen apa yang dibutuhkan agar proses manual kalian bisa jadi otomatis (mis. metric collector + auto-scaler + health check).
+## 1. Bukti distribusi beban (angka request per instance) dari load test horizontal (Laura Chyndearni S)
+
+Pengujian horizontal scaling menggunakan Nginx sebagai load balancer menunjukkan bahwa request berhasil didistribusikan secara merata ke instance aplikasi.
+
+Pada konfigurasi tiga instance, dari total 300 request, masing-masing instance menerima 100 request. Seluruh request berhasil diproses dengan 0 request gagal.
+
+Setelah penambahan instance menjadi empat, distribusi berubah menjadi 75 request pada masing-masing instance app1, app2, app3, dan app4. Seluruh 300 request juga berhasil diproses tanpa kegagalan.
+
+Hasil tersebut membuktikan bahwa Nginx dapat mendistribusikan request ke beberapa instance aplikasi, sehingga beban tidak hanya ditangani oleh satu instance.
+
+## 2. Perbandingan hasil **Horizontal Scaling (3-4 instance kecil)** vs **Vertical Scaling (1 instance besar)** — mana yang lebih tangguh untuk skenario *thundering herd* seperti TicketGo, dan kenapa.
+
+Berdasarkan benchmark horizontal scaling:
+
+| Parameter               |       3 Instance |       4 Instance |
+| ----------------------- | ---------------: | ---------------: |
+| Total request           |              300 |              300 |
+| Berhasil                |              300 |              300 |
+| Gagal                   |                0 |                0 |
+| Distribusi per instance |              100 |               75 |
+| Average latency         |         86.62 ms |         75.58 ms |
+| Median latency          |         62.22 ms |         57.47 ms |
+| P95 latency             |         97.92 ms |        102.53 ms |
+| Throughput              | 204.02 req/detik | 229.86 req/detik |
+
+Penambahan instance dari tiga menjadi empat menunjukkan peningkatan throughput dari 204.02 menjadi 229.86 request/detik dan penurunan average latency dari 86.62 ms menjadi 75.58 ms pada pengujian ini. Walaupun demikian, P95 latency meningkat sedikit dari 97.92 ms menjadi 102.53 ms.
+
+Horizontal scaling memiliki keunggulan karena beban dapat dibagi ke beberapa instance aplikasi. Pendekatan ini juga memungkinkan penambahan instance ketika kebutuhan kapasitas meningkat.
+
+Pada simulasi vertical scaling, satu instance aplikasi diberikan resource lebih besar, yaitu 2 CPU dan memori 1 GB. Pendekatan vertical scaling meningkatkan kapasitas resource pada satu server atau instance, tetapi tetap bergantung pada satu instance aplikasi.
+
+Berdasarkan karakteristik arsitektur, horizontal scaling lebih sesuai untuk menghadapi lonjakan pengguna seperti skenario TicketGo karena kapasitas dapat ditambah melalui beberapa instance. Namun, simulasi ini belum membuktikan secara kuantitatif bahwa horizontal scaling lebih unggul daripada vertical scaling karena benchmark vertical scaling dengan parameter yang sama belum tersedia.
+
+## 3. Jelaskan **keterbatasan simulasi ini** dibanding *auto-scaling* cloud sungguhan (mis. AWS Auto Scaling Group): di sini kalian menambah instance **manual**, sedangkan cloud asli menambah/mengurangi instance **otomatis berdasarkan metrik** (CPU, jumlah request) tanpa campur tangan manusia. Jelaskan komponen apa yang dibutuhkan agar proses manual kalian bisa jadi otomatis (mis. metric collector + auto-scaler + health check).
 
 ## Struktur Submission
 
@@ -52,13 +83,13 @@ tugas-10-arsitektur-cloud-skalabel/
 
 ## Rubrik Penilaian (Tugas 10)
 
-| Komponen | Bobot | Kriteria |
-|---|---|---|
-| LB & multi-instance berjalan | 30% | Nginx berhasil mendistribusikan request ke ≥3 instance berbeda |
-| Load test & bukti distribusi | 25% | Angka konkret request per instance, bukan klaim tanpa data |
-| Analisis Horizontal vs Vertical | 25% | Perbandingan berbasis hasil eksperimen sendiri, bukan teori generik |
-| Analisis keterbatasan vs auto-scaling nyata | 10% | Paham perbedaan simulasi manual vs mekanisme otomatis di cloud asli |
-| Proses & kontribusi kelompok | 10% | `JURNAL.md`, commit history |
+| Komponen                                    | Bobot | Kriteria                                                            |
+| ------------------------------------------- | ----- | ------------------------------------------------------------------- |
+| LB & multi-instance berjalan                | 30%   | Nginx berhasil mendistribusikan request ke ≥3 instance berbeda     |
+| Load test & bukti distribusi                | 25%   | Angka konkret request per instance, bukan klaim tanpa data          |
+| Analisis Horizontal vs Vertical             | 25%   | Perbandingan berbasis hasil eksperimen sendiri, bukan teori generik |
+| Analisis keterbatasan vs auto-scaling nyata | 10%   | Paham perbedaan simulasi manual vs mekanisme otomatis di cloud asli |
+| Proses & kontribusi kelompok                | 10%   | `JURNAL.md`, commit history                                       |
 
 ## Batasan Penggunaan AI (Level 2)
 
