@@ -11,7 +11,7 @@
 - Setelah diperbaiki, Docker image berhasil dibangun dan container berhasil dijalankan.
 - Sempat terjadi kesalahan saat memeriksa folder backup karena terminal berada di direktori yang tidak sesuai. Hal ini diselesaikan dengan berpindah ke direktori proyek.
 
-## Bukti otomasi berjalan
+## Bukti otomasi berjalan (Kholifa)
 
 - Container berhasil menjalankan provisioning dan melakukan backup pertama secara otomatis.
 - Cron berhasil menjalankan backup setiap satu menit.
