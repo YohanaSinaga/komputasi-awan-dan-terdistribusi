@@ -1,3 +1,4 @@
+
 # Tugas 11 (Pekan 11) — Implementasi IaaS
 
 **Materi terkait:** Infrastructure as a Service (IaaS).
@@ -64,7 +65,27 @@ Docker pada tugas ini belum sepenuhnya merepresentasikan VM sungguhan karena con
 
 3. Estimasi kasar: jika ini benar-benar di-deploy ke VM cloud (mis. AWS EC2 t2.micro Free Tier), instance seperti apa yang dibutuhkan dan berapa biayanya jika keluar dari batas free tier?
 
-jawab: 
+JAWAB :
+
+Jika diterapkan di AWS, kebutuhan backup sederhana dapat menggunakan EC2 t2.micro dengan spesifikasi:
+
+- 1 vCPU.
+- 1 GiB RAM.
+- Sistem operasi Linux.
+
+Sebagai gambaran, harga On-Demand Linux t2.micro di wilayah US East (N. Virginia) sekitar US$0,0116 per jam.
+
+Estimasi biaya selama 730 jam:
+
+730 × US$0,0116 = US$8,47 per bulan
+
+Biaya tersebut belum termasuk penyimpanan EBS, transfer data, dan layanan tambahan. Harga dapat berbeda berdasarkan wilayah dan ketentuan akun. Pengguna juga perlu memeriksa ketentuan Free Tier AWS sebelum menggunakan instance.
+
+## KESIMPULAN
+
+Tugas ini berhasil menerapkan simulasi server Linux menggunakan Docker. Cron dan Rsync digunakan untuk menjalankan backup otomatis. Hasil pengujian menunjukkan backup pertama berhasil dilakukan saat container berjalan dan backup berikutnya berhasil dijalankan setiap satu menit.
+
+Implementasi ini memperlihatkan konsep pengelolaan infrastruktur dan otomasi server, meskipun Docker memiliki keterbatasan karena tidak menyediakan kernel terpisah seperti VM.
 
 ```
 tugas-11-implementasi-iaas/
