@@ -1,50 +1,115 @@
+
 #!/bin/bash
-# Tugas 11 - Script Otomasi Perusahaan
+
+# ==========================================
+# TUGAS 11 - IMPLEMENTASI IAAS
+# SKENARIO 1: BACKUP OTOMATIS TERJADWAL
+# ==========================================
 #
-# Pilih SATU skenario di bawah (atau buat versi kalian sendiri, jelaskan di README.md):
-#   1. Backup otomatis terjadwal
-#   2. Log rotation & cleanup
-#   3. Health check periodik
+# Tujuan:
+# Melakukan pencadangan data perusahaan secara otomatis.
 #
-# Skeleton ini memberi kerangka umum. Isi TODO sesuai skenario pilihan kelompok.
+# Tools:
+# - Cron  : Menjadwalkan proses backup.
+# - Rsync : Menyalin data ke folder backup.
+#
+# Alur:
+# /data/source -> Rsync -> /data/backups
+#
+# Backup pertama dilakukan ketika container menyala.
+# Backup berikutnya dijalankan otomatis oleh Cron.
+# ==========================================
 
 set -euo pipefail
 
+# Konfigurasi direktori
+SOURCE_DIR="/data/source"
+BACKUP_DIR="/data/backups"
 LOG_FILE="/opt/provision/provision.log"
+CRON_LOG="/var/log/backup-cron.log"
 
+# Fungsi untuk mencatat aktivitas
 log() {
     echo "$(date '+%Y-%m-%d %H:%M:%S') - $1" | tee -a "$LOG_FILE"
 }
 
-log "Provisioning dimulai - simulasi VM baru menyala"
+# ==========================================
+# FUNGSI BACKUP
+# ==========================================
 
-# TODO 1: implementasikan skenario otomasi yang kalian pilih di sini.
-# Contoh skenario Backup:
-#   SOURCE_DIR="/data/penting"
-#   BACKUP_DIR="/data/backup"
-#   mkdir -p "$SOURCE_DIR" "$BACKUP_DIR"
-#   cp -r "$SOURCE_DIR"/* "$BACKUP_DIR/backup-$(date +%Y%m%d-%H%M%S)/" 2>/dev/null || true
-#   log "Backup selesai ke $BACKUP_DIR"
-#
-# Contoh skenario Log Rotation:
-#   LOG_DIR="/var/log/aplikasi"
-#   find "$LOG_DIR" -type f -mtime +7 -exec rm {} \;
-#   log "Log lebih dari 7 hari dibersihkan"
-#
-# Contoh skenario Health Check:
-#   while true; do
-#     if ! curl -sf http://localhost:8000/health > /dev/null; then
-#       log "PERINGATAN: service tidak merespons!"
-#     else
-#       log "Service sehat"
-#     fi
-#     sleep 30
-#   done
+perform_backup() {
 
-log "TODO: implementasikan skenario otomasi yang dipilih kelompok"
+    # Membuat nama folder berdasarkan waktu
+    BACKUP_NAME="backup-$(date '+%Y%m%d-%H%M%S')"
+    DEST_DIR="$BACKUP_DIR/$BACKUP_NAME"
 
+    # Membuat direktori jika belum tersedia
+    mkdir -p "$SOURCE_DIR" "$BACKUP_DIR"
+
+    # Memeriksa apakah folder sumber kosong
+    if [ -z "$(ls -A "$SOURCE_DIR")" ]; then
+        log "PERINGATAN: Folder sumber kosong. Backup dilewati."
+        return 0
+    fi
+
+    # Membuat folder tujuan backup
+    mkdir -p "$DEST_DIR"
+
+    # Menyalin data menggunakan Rsync
+    rsync -a "$SOURCE_DIR/" "$DEST_DIR/"
+
+    log "Backup berhasil disimpan di $DEST_DIR"
+}
+
+# ==========================================
+# EKSEKUSI BACKUP OLEH CRON
+# ==========================================
+
+# Jika script dipanggil dengan parameter --backup,
+# jalankan backup saja tanpa mengaktifkan Cron kembali.
+if [[ "${1:-}" == "--backup" ]]; then
+    perform_backup
+    exit 0
+fi
+
+# ==========================================
+# PROSES PROVISIONING SAAT STARTUP
+# ==========================================
+
+log "Provisioning dimulai - simulasi VM Linux menyala"
+
+# Membuat direktori sumber dan backup
+mkdir -p "$SOURCE_DIR" "$BACKUP_DIR"
+
+# Membuat file log Cron
+touch "$CRON_LOG"
+
+log "Direktori sumber dan backup berhasil disiapkan"
+
+# Melakukan backup pertama saat container menyala
+log "Menjalankan backup pertama..."
+perform_backup
+
+# ==========================================
+# KONFIGURASI JADWAL CRON
+# ==========================================
+
+cat > /etc/cron.d/auto-backup <<EOF
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+* * * * * root /bin/bash /opt/provision/provision.sh --backup >> /var/log/backup-cron.log 2>&1
+EOF
+
+# Mengatur permission file Cron
+chmod 0644 /etc/cron.d/auto-backup
+
+# Mengaktifkan service Cron
+cron
+
+log "Cron berhasil diaktifkan"
+log "Backup otomatis dijadwalkan setiap 1 menit"
 log "Provisioning selesai"
 
-# Jaga container tetap hidup agar bisa diamati (hapus baris ini jika skenario
-# kalian memang dimaksudkan untuk exit setelah selesai, mis. one-shot backup).
-tail -f /dev/null
+# Menjaga container tetap berjalan
+tail -F "$LOG_FILE" "$CRON_LOG"
