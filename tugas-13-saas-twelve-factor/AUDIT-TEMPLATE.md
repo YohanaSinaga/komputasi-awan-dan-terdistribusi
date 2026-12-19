@@ -1,12 +1,33 @@
 # Laporan Audit Twelve-Factor App — `bad_app.py`
 
-**Kelompok:** [nama kelompok]
+**Kelompok:** 
 
-## Factor I — Codebase
+Yohanna Purnomo
 
-**Temuan:** [apakah ada masalah terkait satu codebase/version control di sini atau di alur kerja kelompok kalian sendiri?]
+Yohana Sinaga 
 
-**Perbaikan:** [...]
+Laura Chyndearni S
+
+Kholifah Ayu
+
+## Factor I — Codebase (YOHANNA PURNOMO)
+
+**Temuan:** 
+
+Pada file `bad_app.py`, tidak ditemukan pelanggaran codebase secara langsung. Namun, penerapan Factor I perlu diperhatikan dalam pengelolaan repository.
+
+Apabila aplikasi memiliki beberapa salinan kode yang berbeda untuk development dan production, hal tersebut dapat menyebabkan perbedaan versi dan kesulitan dalam pemeliharaan aplikasi.
+
+**Perbaikan:** 
+
+- Menggunakan satu repository Git sebagai sumber kode utama.
+- Menggunakan branch untuk mengelola proses pengembangan.
+- Menggunakan codebase yang sama untuk development, testing, dan production.
+- Tidak membuat salinan kode berbeda untuk setiap lingkungan deployment.
+
+Kesimpulan :
+
+Penerapan Factor I dilakukan dengan memastikan seluruh pengembangan aplikasi dikelola melalui satu repository Git sehingga kode lebih mudah dilacak, diperbarui, dan digunakan pada berbagai lingkungan deployment.
 
 ## Factor II — Dependencies
 
