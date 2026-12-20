@@ -73,6 +73,10 @@ Endpoint payment gateway sebelumnya ditulis langsung di dalam fungsi kirim_notif
 
 Memindahkan endpoint tersebut ke environment variable PAYMENT_API_URL sehingga dapat diubah tanpa mengedit source code.
 
-## Ringkasan Perubahan di `fixed_app.py`
+## Ringkasan Perubahan di `fixed_app.py` (Kholifa Ayu)
 
-[Daftar singkat semua perubahan dibanding `bad_app.py`]
+1. menambahkan file requirements.txt untuk mencata dependency request dengan versi terkunci (factor II)
+2. memindahkan konfigurasi database (DATABASE_URL) ke environment variable
+3. Memindahkan API key (PAYMENT_API_KEY) dan endpoint payment gateway (PAYMENT_API_URL) ke environment variable.
+4. Mengganti penggunaan path log lokal dengan konfigurasi LOG_PATH yang lebih fleksibel.
+5. Menggunakan logging untuk mencatat aktivitas aplikasi.
