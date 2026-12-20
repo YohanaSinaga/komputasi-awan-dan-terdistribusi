@@ -1,10 +1,10 @@
 # Laporan Audit Twelve-Factor App — `bad_app.py`
 
-**Kelompok:** 
+**Kelompok:**
 
 Yohanna Purnomo
 
-Yohana Sinaga 
+Yohana Sinaga
 
 Laura Chyndearni S
 
@@ -12,13 +12,13 @@ Kholifah Ayu
 
 ## Factor I — Codebase (YOHANNA PURNOMO)
 
-**Temuan:** 
+**Temuan:**
 
 Pada file `bad_app.py`, tidak ditemukan pelanggaran codebase secara langsung. Namun, penerapan Factor I perlu diperhatikan dalam pengelolaan repository.
 
 Apabila aplikasi memiliki beberapa salinan kode yang berbeda untuk development dan production, hal tersebut dapat menyebabkan perbedaan versi dan kesulitan dalam pemeliharaan aplikasi.
 
-**Perbaikan:** 
+**Perbaikan:**
 
 - Menggunakan satu repository Git sebagai sumber kode utama.
 - Menggunakan branch untuk mengelola proses pengembangan.
@@ -29,19 +29,33 @@ Kesimpulan :
 
 Penerapan Factor I dilakukan dengan memastikan seluruh pengembangan aplikasi dikelola melalui satu repository Git sehingga kode lebih mudah dilacak, diperbarui, dan digunakan pada berbagai lingkungan deployment.
 
-## Factor II — Dependencies
+## Factor II — Dependencies (Yohana Sinaga)
 
-**Temuan:** [dependency apa yang dipakai tapi tidak dideklarasikan/dikunci versinya?]
+**Temuan:** File `bad_app.py` menggunakan library `requests`, tetapi dependency tersebut tidak dicantumkan dalam file `requirements.txt`. Akibatnya, aplikasi berpotensi mengalami error ketika dijalankan di server yang belum memiliki library tersebut.
 
-**Perbaikan:** [tunjukkan isi `requirements.txt` yang kalian buat, dengan versi terkunci]
+**Perbaikan:**  Membuat file `app/requirements.txt` untuk mendeklarasikan dependency beserta versi yang digunakan.
 
-## Factor III — Config
+Isi `requirements.txt`:
 
-**Temuan 1:** [kredensial/endpoint apa yang hardcoded?]
-**Perbaikan 1:** [bagaimana caranya lewat environment variable]
+```
+requests==2.32.5
+```
 
-**Temuan 2:** [path lokal apa yang hardcoded?]
-**Perbaikan 2:** [...]
+Dengan demikian, dependency dapat diinstal menggunakan perintah:
+
+```
+pip install -r app/requirements.txt
+```
+
+## Factor III — Config (Laura chyndearni)
+
+**Temuan 1:** 
+
+**Perbaikan 1:** 
+
+**Temuan 2:** 
+
+**Perbaikan 2:** 
 
 ## Ringkasan Perubahan di `fixed_app.py`
 
