@@ -49,13 +49,29 @@ pip install -r app/requirements.txt
 
 ## Factor III — Config (Laura chyndearni)
 
-**Temuan 1:** 
+**Temuan 1:**
 
-**Perbaikan 1:** 
+Pada file bad_app.py terdapat konfigurasi DATABASE_URL dan PAYMENT_API_KEY yang ditulis langsung di dalam kode. Hal ini dapat menyebabkan kebocoran informasi rahasia dan menyulitkan perubahan konfigurasi pada lingkungan deployment yang berbeda.
 
-**Temuan 2:** 
+**Perbaikan 1:**
 
-**Perbaikan 2:** 
+Menggunakan environment variable dengan fungsi os.getenv() untuk mengambil konfigurasi database dan API key dari lingkungan sistem.
+
+**Temuan 2:**
+
+Terdapat LOG_PATH yang menggunakan lokasi lokal komputer developer, yaitu /Users/developer-a/foodgo/logs/app.log. Path tersebut belum tentu tersedia pada server lain.
+
+**Perbaikan 2:**
+
+Mengganti path lokal dengan environment variable LOG_PATH dan memberikan nilai default logs/app.log agar lokasi penyimpanan log lebih fleksibel.
+
+**Temuan tambahan**
+
+Endpoint payment gateway sebelumnya ditulis langsung di dalam fungsi kirim_notifikasi_pembayaran().
+
+**Perbaikan:**
+
+Memindahkan endpoint tersebut ke environment variable PAYMENT_API_URL sehingga dapat diubah tanpa mengedit source code.
 
 ## Ringkasan Perubahan di `fixed_app.py`
 
