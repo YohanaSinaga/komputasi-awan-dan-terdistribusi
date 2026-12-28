@@ -2,6 +2,13 @@
 
 **Materi terkait:** Platform as a Service (PaaS).
 
+**Anggota Kelompok:**
+
+1. Yohana Sinaga
+2. Laura Chyndearni
+3. Yohanna Purnomo
+4. Kholifa Ayu
+
 ## Studi Kasus
 
 Pengembang FoodGo ingin fokus menulis **kode aplikasi Python** tanpa mau mengurus sistem operasi server, *patching* keamanan, atau konfigurasi web server — inilah nilai jual utama PaaS dibanding IaaS (Tugas 11).
@@ -30,11 +37,38 @@ Jika kelompok kalian ingin coba platform lain (Railway, Fly.io, dll.) yang mungk
 4. Catat **link aplikasi yang aktif** (URL publik) di `README.md`.
 5. Tulis analisis: apa saja yang **tidak perlu kalian urus sendiri** dibanding jika ini dideploy manual sebagai IaaS di Tugas 11 (mis. OS patching, instalasi web server, konfigurasi port, TLS/HTTPS otomatis).
 
-## Analisis yang Wajib Ditulis di `README.md`
+## Analisis yang Wajib Ditulis di `README.md`(Yohana sinaga & Laura chyndearni)
 
-1. Link aplikasi yang aktif + screenshot aplikasi diakses dari browser.
-2. Tabel perbandingan **tanggung jawab kalian vs tanggung jawab platform** (kaitkan ke *Shared Responsibility* yang akan dibahas lebih dalam di Tugas 14).
-3. Apa yang terjadi jika aplikasi kalian butuh **library sistem operasi khusus** yang tidak didukung platform PaaS (mis. driver khusus) — jelaskan kapan justru IaaS/kontainer custom (Tugas 11) lebih tepat dibanding PaaS.
+#### 1. Link aplikasi yang aktif + screenshot aplikasi diakses dari browser.
+
+Aplikasi Flask Kelompok 9 berhasil dideploy menggunakan platform  **PythonAnywhere** . Setelah proses deployment selesai, aplikasi dapat diakses melalui browser menggunakan URL publik berikut:
+
+* **Halaman utama:**[https://yohanasinaga.pythonanywhere.com/](https://yohanasinaga.pythonanywhere.com/)
+* **Endpoint Health Check:**[https://yohanasinaga.pythonanywhere.com/health](https://yohanasinaga.pythonanywhere.com/health)
+
+Pengujian dilakukan dengan mengakses kedua URL tersebut melalui browser. Halaman utama menampilkan informasi nama kelompok dan waktu server, sedangkan endpoint `<span>/health</span>` memberikan respons JSON dengan status `<span>ok</span>`.
+
+#### 2. Tabel perbandingan **tanggung jawab kalian vs tanggung jawab platform** (kaitkan ke *Shared Responsibility* yang akan dibahas lebih dalam di Tugas 14).
+
+Dalam penggunaan Platform as a Service (PaaS), terdapat pembagian tanggung jawab antara pengembang aplikasi ( *developer* ) dan penyedia layanan ( *platform provider* ). Konsep ini dikenal sebagai  **Shared Responsibility** , yaitu pembagian tanggung jawab dalam pengelolaan aplikasi, infrastruktur, dan keamanan sistem.
+
+Pada implementasi ini, pembagian tanggung jawabnya adalah sebagai berikut:
+
+| Aspek                 | Tanggung Jawab Developer (Kelompok 9)                                               | Tanggung Jawab Platform (PythonAnywhere)                                              |
+| --------------------- | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| Pengembangan aplikasi | Membuat dan memelihara source code Flask.                                           | Menyediakan lingkungan untuk menjalankan aplikasi.                                    |
+| Dependency            | Menentukan dan mengelola library melalui`<span>requirements.txt</span>`.          | Menyediakan lingkungan Python dan mendukung instalasi dependency yang kompatibel.     |
+| Sistem operasi        | Tidak perlu mengelola OS server secara langsung.                                    | Mengelola sistem operasi dan infrastruktur server.                                    |
+| Web server            | Memastikan aplikasi sesuai dengan mekanisme deployment platform.                    | Menyediakan mekanisme hosting dan menjalankan aplikasi melalui WSGI.                  |
+| Keamanan aplikasi     | Menjaga keamanan kode, input, dan data aplikasi.                                    | Bertanggung jawab terhadap keamanan infrastruktur dan layanan yang dikelola platform. |
+| Pengujian             | Memastikan halaman utama dan endpoint`<span>/health</span>`berjalan dengan benar. | Menyediakan lingkungan agar aplikasi dapat diakses melalui web.                       |
+| Deployment            | Menyiapkan source code dan konfigurasi aplikasi.                                    | Menyediakan layanan hosting untuk menjalankan aplikasi.                               |
+
+Berdasarkan tabel tersebut, dapat diketahui bahwa penggunaan PaaS mengurangi tanggung jawab developer dalam mengelola infrastruktur. Developer tidak perlu melakukan instalasi dan pemeliharaan sistem operasi server secara manual, tetapi tetap bertanggung jawab terhadap source code, dependency, fungsi, serta keamanan aplikasi yang dikembangkan.
+
+Pembagian tanggung jawab ini merupakan penerapan konsep *Shared Responsibility* yang akan dibahas lebih lanjut pada Tugas 14.
+
+#### 3. Apa yang terjadi jika aplikasi kalian butuh **library sistem operasi khusus** yang tidak didukung platform PaaS (mis. driver khusus) — jelaskan kapan justru IaaS/kontainer custom (Tugas 11) lebih tepat dibanding PaaS.
 
 ## Struktur Submission
 
@@ -50,12 +84,12 @@ tugas-12-implementasi-paas/
 
 ## Rubrik Penilaian (Tugas 12)
 
-| Komponen | Bobot | Kriteria |
-|---|---|---|
-| Aplikasi berhasil di-deploy & aktif | 40% | Link diakses dosen/asisten dan benar-benar berfungsi saat penilaian |
-| Analisis tanggung jawab PaaS vs IaaS | 30% | Perbandingan konkret, bukan definisi umum |
-| Bukti proses deploy | 15% | Screenshot dashboard platform, log build |
-| Proses & kontribusi kelompok | 15% | `JURNAL.md`, commit history |
+| Komponen                             | Bobot | Kriteria                                                            |
+| ------------------------------------ | ----- | ------------------------------------------------------------------- |
+| Aplikasi berhasil di-deploy & aktif  | 40%   | Link diakses dosen/asisten dan benar-benar berfungsi saat penilaian |
+| Analisis tanggung jawab PaaS vs IaaS | 30%   | Perbandingan konkret, bukan definisi umum                           |
+| Bukti proses deploy                  | 15%   | Screenshot dashboard platform, log build                            |
+| Proses & kontribusi kelompok         | 15%   | `JURNAL.md`, commit history                                       |
 
 ## Batasan Penggunaan AI (Level 2)
 
