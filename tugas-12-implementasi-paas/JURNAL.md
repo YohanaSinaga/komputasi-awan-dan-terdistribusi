@@ -40,7 +40,13 @@ Cara mengatasi:
 
 ## Link aplikasi aktif(Kholifa Ayu)
 
-- ...
+- platform: PythonAnywhere
+- Halaman utama: https://yohanasinaga.pythonanywhere.com/
+- Endpoint Health Check: https://yohanasinaga.pythonanywhere.com/health
+- Respository Github: https://github.com/YohanaSinaga/komputasi-awan-dan-terdistribusi
+
+Hasil :
+Aplikasi Flask kelompok 9 berhasil dideploy dan dapat diakses melalui URL publik. Halaman utama menampilkan informasi kelompok dan waktu server. sedangkan endpoint/ health memberikan respons JSON dengan status ok.
 
 ## Log Penggunaan AI (Level 2)
 
