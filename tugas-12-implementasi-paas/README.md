@@ -70,6 +70,26 @@ Pembagian tanggung jawab ini merupakan penerapan konsep *Shared Responsibility* 
 
 #### 3. Apa yang terjadi jika aplikasi kalian butuh **library sistem operasi khusus** yang tidak didukung platform PaaS (mis. driver khusus) — jelaskan kapan justru IaaS/kontainer custom (Tugas 11) lebih tepat dibanding PaaS.
 
+Platform PaaS menyediakan lingkungan yang telah dikelola oleh penyedia layanan sehingga developer dapat lebih fokus pada pengembangan dan deployment aplikasi. Namun, PaaS memiliki keterbatasan dalam hal akses dan konfigurasi sistem operasi.
+
+Apabila aplikasi membutuhkan library sistem operasi khusus yang tidak didukung oleh platform PaaS, seperti driver perangkat keras, library native tertentu, atau komponen yang membutuhkan hak akses administrator, proses instalasi dapat gagal atau aplikasi tidak dapat berjalan dengan semestinya.
+
+Hal tersebut terjadi karena developer pada umumnya tidak memiliki akses penuh untuk mengubah sistem operasi maupun memasang seluruh komponen tingkat sistem pada lingkungan PaaS.
+
+Kapan IaaS atau Custom Container Lebih Tepat Digunakan?
+
+IaaS atau custom container lebih tepat digunakan apabila:
+
+1. Membutuhkan library sistem operasi khusus. Aplikasi memerlukan driver atau library tertentu yang tidak tersedia pada platform PaaS.
+2. Membutuhkan konfigurasi sistem operasi. Aplikasi membutuhkan pengaturan OS yang tidak dapat diubah melalui layanan PaaS.
+3. Membutuhkan kontrol lingkungan server. Developer perlu mengatur sendiri web server, runtime, dan komponen pendukung aplikasi.
+4. Membutuhkan fleksibilitas lebih tinggi. Aplikasi memiliki kebutuhan teknis khusus yang tidak dapat dipenuhi oleh lingkungan standar PaaS.
+   Pada Tugas 11, penggunaan Docker untuk simulasi IaaS memberikan fleksibilitas lebih besar karena developer dapat menentukan image sistem operasi, memasang package yang dibutuhkan, dan mengatur lingkungan aplikasi melalui Dockerfile.
+
+Sementara itu, pada Tugas 12, penggunaan PythonAnywhere sebagai PaaS lebih sederhana karena lingkungan hosting telah disediakan oleh platform.
+
+Dengan demikian, pemilihan PaaS atau IaaS/custom container perlu disesuaikan dengan kebutuhan aplikasi. PaaS lebih tepat untuk aplikasi yang menggunakan lingkungan standar dan tidak membutuhkan konfigurasi sistem tingkat rendah. Sebaliknya, IaaS atau custom container lebih tepat apabila aplikasi membutuhkan kontrol sistem operasi, instalasi library khusus, atau konfigurasi server yang lebih fleksibel.
+
 ## Struktur Submission
 
 ```
